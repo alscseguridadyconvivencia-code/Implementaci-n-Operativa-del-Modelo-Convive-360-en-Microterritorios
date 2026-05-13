@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fichas y Encuestas · Eje Estratégico 2 · Convive 360 · Rebolo & Gran Bazar · OSCC 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* ════ TOKENS ════ */
+:root {
+  --deep:   #06080f;
+  --navy:   #0d1635;
+  --navy2:  #0f1c3f;
+  --card:   #0f1827;
+  --card2:  #111f34;
+  --cobalt: #1e4fa8;
+  --sky:    #3b82f6;
+  --sky-l:  #93c5fd;
+  --teal:   #0f8474;
+  --teal2:  #14b8a6;
+  --teal-l: #5eead4;
+  --gold:   #e8a027;
+  --gold-l: #fcd34d;
+  --gold-bg:rgba(232,160,39,.09);
+  --gold-br:rgba(232,160,39,.28);
+  --rebolo: #2563eb;  /* azul Rebolo  */
+  --rbg:    rgba(37,99,235,.1);
+  --rbr:    rgba(37,99,235,.28);
+  --rbr2:   rgba(37,99,235,.5);
+  --gbazar: #0f766e;  /* teal Gran Bazar */
+  --gbg:    rgba(15,118,110,.1);
+  --gbr:    rgba(15,118,110,.28);
+  --gbr2:   rgba(15,118,110,.5);
+  --rojo:   #dc2626; --roj-bg:rgba(220,38,38,.09); --roj-br:rgba(220,38,38,.28);
+  --amber:  #d97706; --amb-bg:rgba(217,119,6,.09);  --amb-br:rgba(217,119,6,.28);
+  --verde:  #16a34a; --ver-bg:rgba(22,163,74,.09);  --ver-br:rgba(22,163,74,.28);
+  --violet: #7c3aed; --vio-bg:rgba(124,58,237,.09); --vio-br:rgba(124,58,237,.28);
+  --border: rgba(255,255,255,.08);
+  --brd2:   rgba(255,255,255,.04);
+  --ink:    rgba(255,255,255,.85);
+  --ink2:   rgba(255,255,255,.58);
+  --ink3:   rgba(255,255,255,.35);
+  --white:  #ffffff;
+  --r: 10px; --r2: 16px; --r3: 22px;
+  --sh: 0 4px 28px rgba(0,0,0,.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--deep);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.65;}
+
+/* STRIPE */
+.stripe{height:3px;background:linear-gradient(90deg,var(--cobalt),var(--sky),var(--teal2),var(--gold),var(--teal2),var(--cobalt));background-size:300% 100%;animation:shift 6s linear infinite;}
+@keyframes shift{0%{background-position:0%}100%{background-position:300%}}
+
+/* TOPBAR */
+.topbar{background:rgba(6,8,15,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:10px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:3px;z-index:200;}
+.tb-left{display:flex;align-items:center;gap:12px;}
+.tb-logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--cobalt),var(--teal));display:flex;align-items:center;justify-content:center;font-size:1.2em;}
+.tb-name{font-family:'Syne',sans-serif;font-size:.85em;font-weight:700;color:var(--white);line-height:1.2;}
+.tb-name span{display:block;font-family:'DM Sans',sans-serif;font-weight:400;font-size:.83em;color:var(--ink3);}
+.tb-right{display:flex;gap:8px;flex-wrap:wrap;}
+.tb-pill{padding:4px 11px;border-radius:20px;font-size:.69em;font-weight:700;letter-spacing:.05em;}
+.tp-cobalt{background:var(--rbg);border:1px solid var(--rbr);color:var(--sky-l);}
+.tp-teal  {background:var(--gbg);border:1px solid var(--gbr);color:var(--teal-l);}
+.tp-gold  {background:var(--gold-bg);border:1px solid var(--gold-br);color:var(--gold-l);}
+
+/* HERO */
+.hero{background:linear-gradient(150deg,var(--navy) 0%,#0a1228 40%,#080f22 100%);padding:56px 28px 80px;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:32px;background:var(--deep);border-radius:32px 32px 0 0;}
+.hg1{position:absolute;top:-120px;right:-100px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.12) 0%,transparent 65%);pointer-events:none;}
+.hg2{position:absolute;bottom:-80px;left:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(15,132,116,.1) 0%,transparent 65%);pointer-events:none;}
+.hg3{position:absolute;top:40%;right:20%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(232,160,39,.07) 0%,transparent 60%);pointer-events:none;}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;}
+.hero-eje{display:inline-flex;align-items:center;gap:10px;background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.35);color:var(--sky-l);font-family:'Syne',sans-serif;font-size:.7em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:40px;margin-bottom:22px;}
+.hero-eje::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--sky);animation:blink 1.6s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(1.9em,4.5vw,3.2em);font-weight:800;color:var(--white);line-height:1.08;margin-bottom:14px;max-width:900px;}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{color:var(--ink2);font-size:.95em;max-width:720px;line-height:1.75;margin-bottom:32px;}
+
+/* MICRO CHIPS */
+.micro-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+.micro-chip{display:flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--r2);border:1px solid;transition:all .25s;cursor:pointer;}
+.mc-rebolo{background:var(--rbg);border-color:var(--rbr);color:var(--white);}
+.mc-rebolo:hover,.mc-rebolo.active{background:rgba(37,99,235,.2);border-color:var(--rbr2);box-shadow:0 0 0 2px rgba(37,99,235,.25);}
+.mc-bazar{background:var(--gbg);border-color:var(--gbr);color:var(--white);}
+.mc-bazar:hover,.mc-bazar.active{background:rgba(15,118,110,.2);border-color:var(--gbr2);box-shadow:0 0 0 2px rgba(15,118,110,.25);}
+.mc-ico{font-size:1.8em;}
+.mc-txt{}
+.mc-tag{font-size:.67em;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;}
+.mc-rebolo .mc-tag{color:var(--sky-l);}
+.mc-bazar .mc-tag{color:var(--teal-l);}
+.mc-name{font-family:'Syne',sans-serif;font-size:.95em;font-weight:800;color:var(--white);}
+
+/* STATS ROW */
+.stats-row{display:flex;gap:28px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);}
+.stat-item{}
+.stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--white);line-height:1;}
+.stat-num span{font-size:1rem;color:var(--sky-l);}
+.stat-lbl{font-size:.72em;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-top:3px;}
+.stat-div{width:1px;background:var(--border);align-self:stretch;}
+
+/* NAV TABS */
+.nav-tabs-wrap{background:rgba(6,8,15,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 28px;position:sticky;top:59px;z-index:150;overflow-x:auto;scrollbar-width:none;}
+.nav-tabs-wrap::-webkit-scrollbar{display:none;}
+.nav-tabs{display:flex;gap:0;min-width:max-content;}
+.tab-btn{background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.82em;font-weight:500;color:var(--ink3);padding:15px 18px;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .22s;display:flex;align-items:center;gap:7px;}
+.tab-btn:hover{color:var(--ink2);}
+.tab-btn.active{color:var(--white);border-bottom-color:var(--gold);}
+.tab-num{font-family:'Syne',sans-serif;font-size:.7em;font-weight:800;color:var(--gold);}
+
+/* MAIN */
+.main{max-width:1100px;margin:0 auto;padding:40px 28px 80px;}
+
+/* TAB CONTENT */
+.tab-content{display:none;animation:fadeUp .35s ease;}
+.tab-content.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* SECTION HEADER */
+.sec-hdr{margin-bottom:36px;}
+.sec-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:30px;font-size:.69em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;}
+.sb-cobalt{background:var(--rbg);border:1px solid var(--rbr);color:var(--sky-l);}
+.sb-teal  {background:var(--gbg);border:1px solid var(--gbr);color:var(--teal-l);}
+.sb-gold  {background:var(--gold-bg);border:1px solid var(--gold-br);color:var(--gold-l);}
+.sb-violet{background:var(--vio-bg);border:1px solid var(--vio-br);color:#c4b5fd;}
+.sb-verde {background:var(--ver-bg);border:1px solid var(--ver-br);color:#86efac;}
+.sb-amber {background:var(--amb-bg);border:1px solid var(--amb-br);color:#fcd34d;}
+.sec-hdr h2{font-family:'Syne',sans-serif;font-size:clamp(1.4em,2.5vw,2em);font-weight:800;color:var(--white);line-height:1.2;max-width:800px;margin-bottom:10px;}
+.sec-hdr h2 em{font-style:normal;color:var(--gold-l);}
+.sec-hdr p{color:var(--ink2);font-size:.92em;max-width:700px;line-height:1.7;}
+
+/* TWO COLUMN GRID */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:780px){.two-col{grid-template-columns:1fr;}}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+@media(max-width:900px){.three-col{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.three-col{grid-template-columns:1fr;}}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r3);box-shadow:var(--sh);overflow:hidden;}
+.card-hdr{padding:20px 26px;border-bottom:1px solid var(--brd2);display:flex;align-items:center;gap:14px;}
+.c-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.35em;flex-shrink:0;}
+.ci-rebolo{background:var(--rbg);border:1px solid var(--rbr);}
+.ci-bazar {background:var(--gbg);border:1px solid var(--gbr);}
+.ci-gold  {background:var(--gold-bg);border:1px solid var(--gold-br);}
+.ci-violet{background:var(--vio-bg);border:1px solid var(--vio-br);}
+.ci-verde {background:var(--ver-bg);border:1px solid var(--ver-br);}
+.ci-amber {background:var(--amb-bg);border:1px solid var(--amb-br);}
+.c-sub{font-size:.67em;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-bottom:3px;}
+.c-title{font-family:'Syne',sans-serif;font-size:.98em;font-weight:700;color:var(--white);}
+.card-body{padding:24px 26px;}
+
+/* FORM ELEMENTS */
+.fld{margin-bottom:16px;}
+label.lbl{display:block;font-size:.83em;font-weight:600;color:var(--ink2);margin-bottom:5px;}
+.req{color:#ef4444;margin-left:2px;}
+.hint{font-weight:400;color:var(--ink3);font-size:.88em;margin-left:4px;}
+input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{
+  width:100%;padding:9px 13px;border:1.5px solid rgba(255,255,255,.1);border-radius:var(--r);
+  background:rgba(255,255,255,.04);color:var(--white);font-family:'DM Sans',sans-serif;font-size:.9em;
+  transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,160,39,.15);}
+textarea{resize:vertical;min-height:80px;}
+select option{background:var(--card);}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:38px;}
+.fld-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:560px){.fld-row{grid-template-columns:1fr;}}
+
+/* RADIO / CHECK */
+.opts{display:flex;flex-direction:column;gap:6px;}
+.opts.h{flex-direction:row;flex-wrap:wrap;gap:7px;}
+.opt{display:flex;align-items:center;gap:9px;padding:9px 13px;border:1.5px solid rgba(255,255,255,.09);border-radius:var(--r);cursor:pointer;transition:all .18s;background:rgba(255,255,255,.03);font-size:.86em;color:var(--ink2);}
+.opt:hover{border-color:var(--gold);background:var(--gold-bg);}
+.opt input{accent-color:var(--gold);cursor:pointer;width:auto;height:auto;padding:0;border:none;background:none;box-shadow:none;}
+.opt.sel{border-color:var(--gold);background:var(--gold-bg);color:var(--gold-l);font-weight:600;}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px;}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:.77em;font-weight:600;cursor:pointer;border:1.5px solid;transition:all .18s;user-select:none;}
+.chip input{display:none;}
+.c-r{border-color:var(--rbr);color:var(--sky-l);background:var(--rbg);}
+.c-g{border-color:var(--gbr);color:var(--teal-l);background:var(--gbg);}
+.c-go{border-color:var(--gold-br);color:var(--gold-l);background:var(--gold-bg);}
+.c-ro{border-color:var(--roj-br);color:#fca5a5;background:var(--roj-bg);}
+.c-am{border-color:var(--amb-br);color:#fcd34d;background:var(--amb-bg);}
+.c-ve{border-color:var(--ver-br);color:#86efac;background:var(--ver-bg);}
+.c-vi{border-color:var(--vio-br);color:#c4b5fd;background:var(--vio-bg);}
+.chip.sel.c-r{background:var(--rebolo);color:#fff;border-color:var(--rebolo);}
+.chip.sel.c-g{background:var(--gbazar);color:#fff;border-color:var(--gbazar);}
+.chip.sel.c-go{background:var(--gold);color:#000;border-color:var(--gold);}
+.chip.sel.c-ro{background:var(--rojo);color:#fff;border-color:var(--rojo);}
+.chip.sel.c-am{background:var(--amber);color:#000;border-color:var(--amber);}
+.chip.sel.c-ve{background:var(--verde);color:#fff;border-color:var(--verde);}
+.chip.sel.c-vi{background:var(--violet);color:#fff;border-color:var(--violet);}
+
+/* NIVEL */
+.nivel{display:flex;gap:9px;flex-wrap:wrap;}
+.niv{flex:1;min-width:80px;padding:11px 8px;border-radius:10px;border:2px solid;text-align:center;cursor:pointer;font-size:.78em;font-weight:700;transition:all .2s;}
+.niv input{display:none;}
+.niv.alto {border-color:rgba(220,38,38,.4);color:#fca5a5;background:var(--roj-bg);}
+.niv.medio{border-color:rgba(217,119,6,.4);color:#fcd34d;background:var(--amb-bg);}
+.niv.bajo {border-color:rgba(22,163,74,.4);color:#86efac;background:var(--ver-bg);}
+.niv.alto.sel {background:var(--rojo);color:#fff;border-color:var(--rojo);}
+.niv.medio.sel{background:var(--amber);color:#000;border-color:var(--amber);}
+.niv.bajo.sel {background:var(--verde);color:#fff;border-color:var(--verde);}
+
+/* INFO BOXES */
+.ib{border-radius:var(--r);padding:12px 16px;display:flex;gap:11px;align-items:flex-start;margin-bottom:16px;font-size:.86em;line-height:1.6;}
+.ib.co{background:var(--rbg);border:1px solid var(--rbr);color:var(--sky-l);}
+.ib.te{background:var(--gbg);border:1px solid var(--gbr);color:var(--teal-l);}
+.ib.go{background:var(--gold-bg);border:1px solid var(--gold-br);color:var(--gold-l);}
+.ib.ro{background:var(--roj-bg);border:1px solid var(--roj-br);color:#fca5a5;}
+.ib.ve{background:var(--ver-bg);border:1px solid var(--ver-br);color:#86efac);}
+.ib .ii{font-size:1.15em;flex-shrink:0;margin-top:1px;}
+.ib p strong{color:inherit;}
+
+/* SCALE (Likert) */
+.scale-row{display:grid;grid-template-columns:1fr repeat(5,48px);gap:6px;align-items:center;margin-bottom:8px;}
+.scale-row.hdr{margin-bottom:4px;}
+.scale-q{font-size:.84em;color:var(--ink2);line-height:1.4;padding-right:8px;}
+.scale-val{font-size:.78em;font-weight:700;text-align:center;color:var(--ink3);}
+.scale-radio{display:flex;justify-content:center;}
+.scale-radio input{width:16px;height:16px;accent-color:var(--gold);cursor:pointer;}
+@media(max-width:560px){.scale-row{grid-template-columns:1fr;gap:4px;}.scale-radio{justify-content:flex-start;}.scale-val{display:none;}}
+
+/* SUB HEADER */
+.sub-h{font-family:'Syne',sans-serif;font-size:.74em;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin:20px 0 13px;display:flex;align-items:center;gap:8px;}
+.sub-h::after{content:'';flex:1;height:1px;background:var(--brd2);}
+.sep{border:none;border-top:1px solid var(--brd2);margin:18px 0;}
+
+/* CHAR COUNTER */
+.cc{text-align:right;font-size:.71em;color:var(--ink3);margin-top:3px;}
+.cc.w{color:var(--amber);} .cc.o{color:var(--rojo);}
+
+/* INDICATOR TABLE */
+.ind-table{width:100%;border-collapse:collapse;font-size:.85em;}
+.ind-table th{background:rgba(255,255,255,.05);color:var(--ink3);font-size:.68em;font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:10px 14px;text-align:left;border-bottom:1px solid var(--brd2);}
+.ind-table td{padding:11px 14px;border-bottom:1px solid var(--brd2);vertical-align:top;color:var(--ink2);}
+.ind-table tr:last-child td{border-bottom:none;}
+.ind-table td:first-child{font-family:'Syne',sans-serif;font-weight:800;color:var(--gold);font-size:.95em;}
+.ind-badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.72em;font-weight:700;margin-top:3px;}
+
+/* SEMAFORO */
+.semaforo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+.sem-item{padding:16px;border-radius:var(--r2);border:1.5px solid;text-align:center;}
+.sem-a{background:var(--roj-bg);border-color:var(--roj-br);}
+.sem-m{background:var(--amb-bg);border-color:var(--amb-br);}
+.sem-b{background:var(--ver-bg);border-color:var(--ver-br);}
+.sem-ico{font-size:1.8em;margin-bottom:6px;}
+.sem-name{font-family:'Syne',sans-serif;font-size:.82em;font-weight:800;margin-bottom:4px;}
+.sem-a .sem-name{color:#fca5a5;} .sem-m .sem-name{color:#fcd34d;} .sem-b .sem-name{color:#86efac;}
+.sem-desc{font-size:.75em;color:var(--ink3);line-height:1.4;}
+.sem-select{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.sem-select select{font-size:.82em;}
+
+/* TERRITORY BADGE */
+.terr-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:.72em;font-weight:700;margin-bottom:14px;}
+.tb-r{background:var(--rbg);border:1px solid var(--rbr);color:var(--sky-l);}
+.tb-g{background:var(--gbg);border:1px solid var(--gbr);color:var(--teal-l);}
+.tb-b{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--ink2);}
+
+/* SUBMIT BTN */
+.btn-wrap{padding:20px 0 0;border-top:1px solid var(--brd2);margin-top:4px;display:flex;justify-content:flex-end;gap:10px;align-items:center;}
+.btn-draft{padding:9px 18px;background:transparent;color:var(--ink3);border:1.5px solid var(--border);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.84em;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-draft:hover{color:var(--gold-l);border-color:var(--gold-br);}
+.btn-send{padding:10px 24px;background:linear-gradient(135deg,var(--cobalt),var(--teal2));color:#fff;border:none;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.9em;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(37,99,235,.35);}
+.btn-send:hover{opacity:.9;transform:translateY(-1px);}
+
+/* GPS */
+.gps-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:6px;}
+@media(max-width:480px){.gps-row{grid-template-columns:1fr;}}
+.btn-gps{padding:9px 16px;background:var(--gold-bg);border:1px solid var(--gold-br);border-radius:var(--r);color:var(--gold-l);font-family:'DM Sans',sans-serif;font-size:.83em;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.btn-gps:hover{background:rgba(232,160,39,.18);}
+.gps-st{font-size:.78em;margin-top:3px;}
+.gps-st.ok{color:#86efac;} .gps-st.err{color:#fca5a5;}
+
+/* PHOTO */
+.photo-zone{border:2px dashed rgba(255,255,255,.13);border-radius:12px;padding:24px;text-align:center;background:rgba(255,255,255,.02);cursor:pointer;transition:all .2s;}
+.photo-zone:hover{border-color:var(--gold);background:var(--gold-bg);}
+.photo-zone p{font-size:.83em;color:var(--ink3);}
+.photo-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.photo-thumb{width:76px;height:76px;object-fit:cover;border-radius:8px;border:2px solid var(--gold-br);}
+
+/* SUCCESS */
+.success-screen{display:none;text-align:center;padding:48px 24px;background:var(--card);border:1px solid var(--border);border-radius:var(--r3);box-shadow:var(--sh);}
+.success-screen.vis{display:block;}
+.success-ico{font-size:3rem;margin-bottom:14px;}
+.success-screen h2{font-family:'Syne',sans-serif;font-size:1.6em;font-weight:800;color:var(--gold-l);margin-bottom:10px;}
+.success-screen p{color:var(--ink2);font-size:.9em;max-width:460px;margin:0 auto 18px;line-height:1.7;}
+.success-code{display:inline-block;padding:7px 18px;background:var(--gold-bg);border:1px solid var(--gold-br);border-radius:8px;font-family:'Syne',sans-serif;font-size:1em;font-weight:800;color:var(--gold-l);margin-bottom:20px;letter-spacing:.06em;}
+.btn-new{padding:10px 22px;background:var(--gold);color:#000;border:none;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.88em;font-weight:700;cursor:pointer;margin-right:8px;}
+
+/* Likert labels */
+.likert-legend{display:grid;grid-template-columns:1fr repeat(5,48px);gap:6px;margin-bottom:6px;}
+.ll{font-size:.7em;text-align:center;color:var(--ink3);font-weight:600;}
+@media(max-width:560px){.likert-legend{display:none;}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-left">
+    <div class="tb-logo">🗺️</div>
+    <div class="tb-name">OSCC — Barranquilla 2026
+      <span>Fichas y Encuestas · Eje Estratégico 2 · Modelo Convive 360°</span>
+    </div>
+  </div>
+  <div class="tb-right">
+    <span class="tb-pill tp-cobalt">🏘️ Barrio Rebolo</span>
+    <span class="tb-pill tp-teal">🏪 Gran Bazar</span>
+    <span class="tb-pill tp-gold">Convive 360°</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hg1"></div><div class="hg2"></div><div class="hg3"></div>
+  <div class="hero-inner">
+    <div class="hero-eje">Eje Estratégico 2 &nbsp;·&nbsp; Fichas y Encuestas Oficiales &nbsp;·&nbsp; OSCC 2026</div>
+    <h1>Implementación Operativa del<br><em>Modelo Convive 360°</em><br>en Microterritorios</h1>
+    <p class="hero-sub">Paquete completo de fichas, formularios y encuestas para los 6 componentes del Eje Estratégico 2 en los 2 microterritorios piloto: Barrio Rebolo y Sector Gran Bazar. Instrumentos oficiales para la caracterización, coordinación, seguimiento e indicadores del Modelo Convive 360°.</p>
+
+    <div class="micro-row">
+      <div class="micro-chip mc-rebolo active" onclick="activarMicro('rebolo',this)">
+        <div class="mc-ico">🏘️</div>
+        <div class="mc-txt">
+          <div class="mc-tag">Microterritorio 1</div>
+          <div class="mc-name">Barrio Rebolo</div>
+        </div>
+      </div>
+      <div class="micro-chip mc-bazar" onclick="activarMicro('bazar',this)">
+        <div class="mc-ico">🏪</div>
+        <div class="mc-txt">
+          <div class="mc-tag">Microterritorio 2</div>
+          <div class="mc-name">Sector Gran Bazar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num">6<span> instrumentos</span></div><div class="stat-lbl">Fichas y encuestas</div></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><div class="stat-num">2<span> territorios</span></div><div class="stat-lbl">Rebolo + Gran Bazar</div></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><div class="stat-num">360<span>°</span></div><div class="stat-lbl">Modelo Convive</div></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><div class="stat-num">2026</div><div class="stat-lbl">Vigencia</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs-wrap">
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('t1',this)"><span class="tab-num">01</span> Selección y Delimitación</button>
+    <button class="tab-btn" onclick="showTab('t2',this)"><span class="tab-num">02</span> Caracterización Rebolo</button>
+    <button class="tab-btn" onclick="showTab('t3',this)"><span class="tab-num">03</span> Caracterización Gran Bazar</button>
+    <button class="tab-btn" onclick="showTab('t4',this)"><span class="tab-num">04</span> Guías y Módulos Convive 360</button>
+    <button class="tab-btn" onclick="showTab('t5',this)"><span class="tab-num">05</span> Coordinación Intersectorial</button>
+    <button class="tab-btn" onclick="showTab('t6',this)"><span class="tab-num">06</span> Tablero de Indicadores</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ══════════════════════════════════
+       TAB 1 — SELECCIÓN Y DELIMITACIÓN
+  ══════════════════════════════════ -->
+  <div class="tab-content active" id="t1">
+    <div class="sec-hdr">
+      <div class="sec-badge sb-gold">Componente 1 · Ficha de Selección y Delimitación</div>
+      <h2>Ficha de Selección y Delimitación de los <em>2 Microterritorios Piloto</em></h2>
+      <p>Instrumento oficial para documentar la selección técnica y la delimitación territorial de los microterritorios piloto del Modelo Convive 360° para la vigencia 2026. Se diligencia una ficha por cada microterritorio.</p>
+    </div>
+
+    <!-- FICHA REBOLO -->
+    <div class="card" style="margin-bottom:28px;">
+      <div class="card-hdr">
+        <div class="c-ico ci-rebolo">🏘️</div>
+        <div><div class="c-sub">Microterritorio 1 · Ficha de Selección</div><div class="c-title">Barrio Rebolo — Localidad Metropolitana</div></div>
+      </div>
+      <div class="card-body">
+        <div class="ib co"><span class="ii">ℹ️</span><p><strong>Instrucción:</strong> Diligencie esta ficha para documentar oficialmente la selección y delimitación del Barrio Rebolo como microterritorio piloto del Modelo Convive 360°. Todos los campos con <span style="color:#ef4444">✱</span> son obligatorios.</p></div>
+
+        <div class="fld-row">
+          <div class="fld"><label class="lbl">Código de ficha</label><input type="text" value="E2-SEL-REBOLO-2026" readonly style="background:rgba(255,255,255,.03);color:var(--ink3);"></div>
+          <div class="fld"><label class="lbl">Fecha de elaboración <span class="req">✱</span></label><input type="date" id="sel-fecha-r"></div>
+        </div>
+        <div class="fld"><label class="lbl">Elaborado por (nombre completo) <span class="req">✱</span></label><input type="text" placeholder="Nombre y apellidos del responsable del levantamiento"></div>
+        <div class="fld-row">
+          <div class="fld"><label class="lbl">Cargo <span class="req">✱</span></label><select><option value="">— Seleccione —</option><option>MG (R) Omar Rubiano — Consultor Líder VG</option><option>CR (R) Nicolás Martín — Consultor Apoyo VG</option><option>Camilo Martínez — Consultor Apoyo VG</option><option>Karen Ortegón — OSCC</option><option>Gestor de Convivencia — OSCC</option></select></div>
+          <div class="fld"><label class="lbl">Fecha de aprobación OSCC</label><input type="date"></div>
+        </div>
+
+        <hr class="sep">
+        <div class="sub-h">📍 Delimitación Territorial</div>
+        <div class="fld"><label class="lbl">Descripción de los límites geográficos del microterritorio <span class="req">✱</span></label><textarea id="reb-limites" maxlength="600" placeholder="Describa los límites del Barrio Rebolo: calles, carreras, hitos geográficos. Ej: Limita al norte con la Calle X, al sur con la Cra Y, al oriente con la Avenida Z..."></textarea><div class="cc" id="cc-rl">0/600</div></div>
+        <div class="gps-row">
+          <div class="fld"><label class="lbl">Latitud central</label><input type="text" id="rlat" placeholder="Ej: 10.9801" readonly></div>
+          <div class="fld"><label class="lbl">Longitud central</label><input type="text" id="rlng" placeholder="Ej: -74.7943" readonly></div>
+          <button class="btn-gps" onclick="gps('rlat','rlng','rgps')">📡 GPS</button>
+        </div>
+        <div class="gps-st" id="rgps"></div>
+        <div class="fld-row">
+          <div class="fld"><label class="lbl">Extensión estimada (hectáreas)</label><input type="number" placeholder="Ej: 45"></div>
+          <div class="fld"><label class="lbl">N° estimado de habitantes</label><input type="number" placeholder="Ej: 12.400"></div>
+        </div>
+
+        <hr class="sep">
+        <div class="sub-h">🎯 Justificación Técnica de la Selección</div>
+        <div class="fld"><label class="lbl">Criterios que justifican la selección de Rebolo como microterritorio piloto <span class="req">✱</span> <span class="hint">(seleccione todos los que apliquen)</span></label>
+          <div class="chips">
+            <label class="chip c-ro"><input type="checkbox"> Alta incidencia delictiva documentada en SIEDCO</label>
+            <label class="chip c-ro"><input type="checkbox"> Presencia de microtráfico activo</label>
+            <label class="chip c-r"><input type="checkbox"> Cartografía social compleja con zonas diferenciadas</label>
+            <label class="chip c-am"><input type="checkbox"> Conflictos de convivencia persistentes</label>
+            <label class="chip c-ve"><input type="checkbox"> Presencia de JAC activas y líderes identificados</label>
+            <label class="chip c-r"><input type="checkbox"> Solicitud de la OSCC para intervención focalizada</label>
+            <label class="chip c-go"><input type="checkbox"> Potencial de escalabilidad del piloto a otras zonas</label>
+            <label class="chip c-vi"><input type="checkbox"> Ausencia de programas previos del Modelo Convive 360</label>
+          </div>
+        </div>
+        <div class="fld"><label class="lbl">Justificación estratégica ampliada <span class="req">✱</span> <span class="hint">(máx. 700 caracteres)</span></label><textarea id="reb-just" maxlength="700" placeholder="Explique por qué Rebolo es el microterritorio adecuado para implementar el Modelo Convive 360, qué fenómenos específicos lo caracterizan y cuál es el valor estratégico de su selección para la OSCC..."></textarea><div class="cc" id="cc-rj">0/700</div></div>
+
+        <hr class="sep">
+        <div class="sub-h">🔍 Diagnóstico Inicial de Capacidad Institucional</div>
+        <div class="fld"><label class="lbl">Entidades con presencia activa en Rebolo <span class="hint">(seleccione todas las presentes)</span></label>
+          <div class="chips">
+            <label class="chip c-r"><input type="checkbox"> Policía Nacional — Cuadrante(s) asignado(s)</label>
+            <label class="chip c-r"><input type="checkbox"> Alcaldía Local Metropolitana</label>
+            <label class="chip c-go"><input type="checkbox"> ICBF</label>
+            <label class="chip c-go"><input type="checkbox"> Comisaría de Familia</label>
+            <label class="chip c-ve"><input type="checkbox"> JAC activa</label>
+            <label class="chip c-r"><input type="checkbox"> Secretaría de Salud</label>
+            <label class="chip c-vi"><input type="checkbox"> Organizaciones comunitarias de base</label>
+          </div>
+        </div>
+        <div class="fld"><label class="lbl">Capacidad institucional para implementar Convive 360 en este microterritorio</label>
+          <div class="opts h">
+            <label class="opt"><input type="radio" name="cap-r"> Alta — entidades articuladas y comprometidas</label>
+            <label class="opt"><input type="radio" name="cap-r"> Media — articulación parcial, requiere fortalecimiento</label>
+            <label class="opt"><input type="radio" name="cap-r"> Baja — presencia institucional débil</label>
+          </div>
+        </div>
+        <div class="fld"><label class="lbl">Observaciones sobre capacidad institucional y brechas identificadas</label><textarea maxlength="500" placeholder="Describa las principales fortalezas y limitaciones institucionales para implementar el Modelo Convive 360 en este microterritorio..."></textarea></div>
+
+        <div class="btn-wrap">
+          <button class="btn-draft">💾 Guardar borrador</button>
+          <button class="btn-send">✅ Registrar selección Rebolo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FICHA GRAN BAZAR -->
+    <div class="card">
+      <div class="card-hdr">
+        <div class="c-ico ci-bazar">🏪</div>
+        <div><div class="c-sub">Microterritorio 2 · Ficha de Selección</div><div class="c-title">Sector Gran Bazar — Norte-Centro Histórico</div></div>
+      </div>
+      <div class="card-body">
+        <div class="ib te"><span class="ii">ℹ️</span><p><strong>Instrucción:</strong> Diligencie esta ficha para documentar la selección del Sector Gran Bazar como microterritorio piloto con enfoque diferencial en convivencia, VIF/VBG y economías informales.</p></div>
+
+        <div class="fld-row">
+          <div class="fld"><label class="lbl">Código de ficha</label><input type="text" value="E2-SEL-GBAZAR-2026" readonly style="background:rgba(255,255,255,.03);color:var(--ink3);"></div>
+          <div class="fld"><label class="lbl">Fecha de elaboración <span class="req">✱</span></label><input type="date"></div>
+        </div>
+        <div class="fld"><label class="lbl">Elaborado por (nombre completo) <span class="req">✱</span></label><input type="text" placeholder="Nombre y apellidos del responsable"></div>
+        <div class="fld-row">
+          <div class="fld"><label class="lbl">Cargo <span class="req">✱</span></label><select><option value="">— Seleccione —</option><option>MG (R) Omar Rubiano — Consultor Líder VG</option><option>CR (R) Nicolás Martín</option><option>Camilo Martínez</option><option>Karen Ortegón — OSCC</option></select></div>
+          <div class="fld"><label class="lbl">Fecha de aprobación OSCC</label><input type="date"></div>
+        </div>
+
+        <hr class="sep">
+        <div class="sub-h">📍 Delimitación Territorial</div>
+        <div class="fld"><label class="lbl">Límites geográficos del Sector Gran Bazar <span class="req">✱</span></label><textarea maxlength="600" placeholder="Describa los límites del Sector Gran Bazar: calles, carreras, área comercial delimitada..."></textarea></div>
+        <div class="gps-row">
+          <div class="fld"><label class="lbl">Latitud central</label><input type="text" id="glat" placeholder="Ej: 10.9935" readonly></div>
+          <div class="fld"><label class="lbl">Longitud central</label><input type="text" id="glng" placeholder="Ej: -74.8011" readonly></div>
+          <button class="btn-gps" onclick="gps('glat','glng','ggps')">📡 GPS</button>
+        </div>
+        <div class="gps-st" id="ggps"></div>
+
+        <hr class="sep">
+        <div class="sub-h">🎯 Justificación Técnica de la Selección</div>
+        <div class="fld"><label class="lbl">Criterios que justifican la selección del Sector Gran Bazar <span class="req">✱</span></label>
+          <div class="chips">
+            <label class="chip c-g"><input type="checkbox"> Alta presencia de economías informales y conflictos por espacio público</label>
+            <label class="chip c-ro"><input type="checkbox"> Incidencia documentada de VIF / VBG en el área de influencia</label>
+            <label class="chip c-g"><input type="checkbox"> Tensiones entre actores formales e informales del sector</label>
+            <label class="chip c-ve"><input type="checkbox"> Presencia de organizaciones de mujeres y redes comunitarias</label>
+            <label class="chip c-go"><input type="checkbox"> Demanda gremial de intervención en convivencia</label>
+            <label class="chip c-vi"><input type="checkbox"> Potencial de articulación con Secretaría de la Mujer</label>
+            <label class="chip c-g"><input type="checkbox"> Complementariedad con Rebolo para diversidad de fenómenos</label>
+          </div>
+        </div>
+        <div class="fld"><label class="lbl">Justificación estratégica ampliada <span class="req">✱</span></label><textarea maxlength="700" placeholder="Explique por qué el Gran Bazar es el microterritorio adecuado para implementar el Modelo Convive 360 con enfoque en convivencia y género..."></textarea></div>
+
+        <div class="btn-wrap">
+          <button class="btn-draft">💾 Guardar borrador</button>
+          <button class="btn-send" style="background:linear-gradient(135deg,var(--gbazar),var(--teal2));">✅ Registrar selección Gran Bazar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       TAB 2 — CARACTERIZACIÓN REBOLO
+  ══════════════════════════════════ -->
+  <div class="tab-content" id="t2">
+    <div class="sec-hdr">
+      <div class="sec-badge sb-cobalt">Componente 2 · Estudio Tipo Tesis · Barrio Rebolo</div>
+      <h2>Encuesta de Caracterización Comportamental y de Seguridad — <em>Barrio Rebolo</em></h2>
+      <p>Instrumento de levantamiento para el diagnóstico de tipología delictiva, mapeo de actores, cartografía social y convivencia ciudadana en el Barrio Rebolo. Se aplica con múltiples fuentes: institucional (SIEDCO, SIJIN) y comunitaria (líderes, JAC, ciudadanía).</p>
+    </div>
+
+    <div class="two-col" style="margin-bottom:24px;">
+      <!-- Identificación -->
+      <div class="card">
+        <div class="card-hdr"><div class="c-ico ci-rebolo">📋</div><div><div class="c-sub">Identificación del levantamiento</div><div class="c-title">Datos generales</div></div></div>
+        <div class="card-body">
+          <div class="fld"><label class="lbl">Código de ficha</label><input type="text" value="E2-CAR-REBOLO-2026" readonly style="background:rgba(255,255,255,.03);color:var(--ink3);"></div>
+          <div class="fld-row">
+            <div class="fld"><label class="lbl">Fecha <span class="req">✱</span></label><input type="date"></div>
+            <div class="fld"><label class="lbl">Tipo de fuente</label><select><option>Institucional — SIEDCO/SIJIN</option><option>Comunitaria — líderes/JAC</option><option>Mixta — institucional + comunitaria</option></select></div>
+          </div>
+          <div class="fld"><label class="lbl">Responsable del levantamiento <span class="req">✱</span></label><input type="text" placeholder="Nombre completo y cargo"></div>
+          <div class="fld"><label class="lbl">Sector específico dentro de Rebolo</label><input type="text" placeholder="Ej: Sector norte / Zona comercial / Manzana 12..."></div>
+        </div>
+      </div>
+      <!-- Tipología delictiva -->
+      <div class="card">
+        <div class="card-hdr"><div class="c-ico ci-rebolo">🔴</div><div><div class="c-sub">Dimensión 1</div><div class="c-title">Tipología Delictiva</div></div></div>
+        <div class="card-body">
+          <div class="fld"><label class="lbl">Delitos más frecuentes en el barrio <span class="hint">(seleccione todos los identificados)</span></label>
+            <div class="chips">
+              <label class="chip c-ro"><input type="checkbox"> Hurto a personas</label>
+              <label class="chip c-ro"><input type="checkbox"> Hurto a residencias</label>
+              <label class="chip c-ro"><input type="checkbox"> Homicidio</label>
+              <label class="chip c-ro"><input type="checkbox"> Lesiones personales</label>
+              <label class="chip c-ro"><input type="checkbox"> Microtráfico / Expendio SPA</label>
+              <label class="chip c-am"><input type="checkbox"> Extorsión</label>
+              <label class="chip c-am"><input type="checkbox"> VIF / VBG</label>
+              <label class="chip c-vi"><input type="checkbox"> Riñas callejeras</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Delito de mayor impacto percibido por la comunidad</label><input type="text" placeholder="¿Cuál es el problema de seguridad más sentido por los residentes?"></div>
+          <div class="fld"><label class="lbl">Zonas de mayor concentración delictiva (descripción)</label><textarea maxlength="400" placeholder="Ubique geográficamente los puntos calientes: calles, esquinas, corredores o zonas específicas del barrio..."></textarea></div>
+          <div class="fld"><label class="lbl">Horario de mayor incidencia</label>
+            <div class="opts h">
+              <label class="opt"><input type="radio" name="hor-del"> Mañana</label>
+              <label class="opt"><input type="radio" name="hor-del"> Tarde</label>
+              <label class="opt"><input type="radio" name="hor-del"> Noche</label>
+              <label class="opt"><input type="radio" name="hor-del"> Madrugada</label>
+              <label class="opt"><input type="radio" name="hor-del"> Sin patrón</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Nivel de incidencia delictiva general</label>
+            <div class="nivel">
+              <label class="niv alto"><input type="radio" name="niv-del"> 🔴 ALTA<br><small>Por encima del promedio distrital</small></label>
+              <label class="niv medio"><input type="radio" name="niv-del"> 🟡 MEDIA<br><small>Similar al promedio</small></label>
+              <label class="niv bajo"><input type="radio" name="niv-del"> 🟢 BAJA<br><small>Por debajo del promedio</small></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:24px;">
+      <!-- Actores -->
+      <div class="card">
+        <div class="card-hdr"><div class="c-ico ci-rebolo">👥</div><div><div class="c-sub">Dimensión 2</div><div class="c-title">Mapeo de Actores Territoriales</div></div></div>
+        <div class="card-body">
+          <div class="sub-h">🏛️ Actores Institucionales</div>
+          <div class="fld"><label class="lbl">Entidades presentes en Rebolo</label>
+            <div class="chips">
+              <label class="chip c-r"><input type="checkbox"> Policía Nacional — Cuadrante</label>
+              <label class="chip c-r"><input type="checkbox"> Alcaldía Local Metropolitana</label>
+              <label class="chip c-go"><input type="checkbox"> ICBF</label>
+              <label class="chip c-go"><input type="checkbox"> Comisaría de Familia</label>
+              <label class="chip c-r"><input type="checkbox"> Secretaría de Salud</label>
+              <label class="chip c-r"><input type="checkbox"> MEBAR</label>
+            </div>
+          </div>
+          <div class="sub-h">🌱 Actores Comunitarios</div>
+          <div class="fld"><label class="lbl">Organizaciones comunitarias activas</label>
+            <div class="chips">
+              <label class="chip c-ve"><input type="checkbox"> JAC activa</label>
+              <label class="chip c-ve"><input type="checkbox"> Líderes comunitarios</label>
+              <label class="chip c-ve"><input type="checkbox"> Org. de mujeres</label>
+              <label class="chip c-ve"><input type="checkbox"> Grupos juveniles</label>
+              <label class="chip c-ve"><input type="checkbox"> Comunidad religiosa</label>
+            </div>
+          </div>
+          <div class="sub-h" style="color:#fca5a5;">⚠️ Actores de Riesgo (sin datos personales)</div>
+          <div class="fld"><label class="lbl">Tipo de actores de riesgo identificados en el territorio</label>
+            <div class="chips">
+              <label class="chip c-ro"><input type="checkbox"> Estructuras de microtráfico</label>
+              <label class="chip c-ro"><input type="checkbox"> Grupos que cobran extorsión</label>
+              <label class="chip c-am"><input type="checkbox"> Personas reincidentes conocidas</label>
+              <label class="chip c-ro"><input type="checkbox"> Actores vinculados a conflicto armado</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Descripción del mapa de actores (perfil de riesgo sin datos personales)</label><textarea maxlength="500" placeholder="Describa el tipo de actores, su zona de influencia, modalidad de operación y nivel de conflictividad observado. No incluya nombres ni datos que identifiquen personas..."></textarea></div>
+        </div>
+      </div>
+
+      <!-- Cartografía + Convivencia -->
+      <div class="card">
+        <div class="card-hdr"><div class="c-ico ci-rebolo">🗺️</div><div><div class="c-sub">Dimensiones 3 y 4</div><div class="c-title">Cartografía Social y Convivencia</div></div></div>
+        <div class="card-body">
+          <div class="sub-h">🗺️ Cartografía Social</div>
+          <div class="fld"><label class="lbl">Zonas críticas de seguridad identificadas en el taller de cartografía <span class="req">✱</span></label><textarea maxlength="600" placeholder="Registre las zonas que la comunidad identificó como más problemáticas: calles, esquinas, corredores, parques. Sea geográficamente preciso..."></textarea></div>
+          <div class="fld"><label class="lbl">Recursos comunitarios y espacios positivos identificados</label><textarea maxlength="400" placeholder="¿Dónde se siente segura la comunidad? ¿Qué espacios tienen potencial para ser recuperados?"></textarea></div>
+
+          <div class="sub-h">🤝 Convivencia Ciudadana</div>
+          <div class="fld"><label class="lbl">Principales conflictos de convivencia en Rebolo</label>
+            <div class="chips">
+              <label class="chip c-am"><input type="checkbox"> Ruido excesivo</label>
+              <label class="chip c-am"><input type="checkbox"> Consumo de SPA en espacio público</label>
+              <label class="chip c-am"><input type="checkbox"> Riñas entre vecinos</label>
+              <label class="chip c-am"><input type="checkbox"> Conflictos por espacio público</label>
+              <label class="chip c-am"><input type="checkbox"> Vandalismo</label>
+              <label class="chip c-am"><input type="checkbox"> Invasión de andenes</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Nivel de confianza de la comunidad en las instituciones de seguridad</label>
+            <div class="nivel">
+              <label class="niv alto" style="border-color:rgba(22,163,74,.4);color:#86efac;background:var(--ver-bg);"><input type="radio" name="conf-r"> 🟢 ALTA</label>
+              <label class="niv medio"><input type="radio" name="conf-r"> 🟡 MEDIA</label>
+              <label class="niv bajo" style="border-color:rgba(220,38,38,.4);color:#fca5a5;background:var(--roj-bg);"><input type="radio" name="conf-r"> 🔴 BAJA</label>
+            </div>
+          </div>
+
+          <div class="sub-h">📊 Encuesta de Percepción — Convivencia Rebolo</div>
+          <p style="font-size:.8em;color:var(--ink3);margin-bottom:12px;">Califique del 1 (muy malo/nunca) al 5 (muy bueno/siempre)</p>
+          <div class="likert-legend"><div></div><div class="ll">1</div><div class="ll">2</div><div class="ll">3</div><div class="ll">4</div><div class="ll">5</div></div>
+          <!-- Likert rows -->
+          <div class="scale-row">
+            <div class="scale-q">¿Qué tan seguro se siente en el barrio en general?</div>
+            <div class="scale-radio"><input type="radio" name="p1" value="1"></div>
+            <div class="scale-radio"><input type="radio" name="p1" value="2"></div>
+            <div class="scale-radio"><input type="radio" name="p1" value="3"></div>
+            <div class="scale-radio"><input type="radio" name="p1" value="4"></div>
+            <div class="scale-radio"><input type="radio" name="p1" value="5"></div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-q">¿Qué tan seguro se siente transitando de noche por el barrio?</div>
+            <div class="scale-radio"><input type="radio" name="p2" value="1"></div>
+            <div class="scale-radio"><input type="radio" name="p2" value="2"></div>
+            <div class="scale-radio"><input type="radio" name="p2" value="3"></div>
+            <div class="scale-radio"><input type="radio" name="p2" value="4"></div>
+            <div class="scale-radio"><input type="radio" name="p2" value="5"></div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-q">¿Con qué frecuencia ve patrullaje policial en su sector?</div>
+            <div class="scale-radio"><input type="radio" name="p3" value="1"></div>
+            <div class="scale-radio"><input type="radio" name="p3" value="2"></div>
+            <div class="scale-radio"><input type="radio" name="p3" value="3"></div>
+            <div class="scale-radio"><input type="radio" name="p3" value="4"></div>
+            <div class="scale-radio"><input type="radio" name="p3" value="5"></div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-q">¿Cómo evalúa la relación entre vecinos y la convivencia general?</div>
+            <div class="scale-radio"><input type="radio" name="p4" value="1"></div>
+            <div class="scale-radio"><input type="radio" name="p4" value="2"></div>
+            <div class="scale-radio"><input type="radio" name="p4" value="3"></div>
+            <div class="scale-radio"><input type="radio" name="p4" value="4"></div>
+            <div class="scale-radio"><input type="radio" name="p4" value="5"></div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-q">¿Cómo califica la respuesta de las instituciones ante problemas del barrio?</div>
+            <div class="scale-radio"><input type="radio" name="p5" value="1"></div>
+            <div class="scale-radio"><input type="radio" name="p5" value="2"></div>
+            <div class="scale-radio"><input type="radio" name="p5" value="3"></div>
+            <div class="scale-radio"><input type="radio" name="p5" value="4"></div>
+            <div class="scale-radio"><input type="radio" name="p5" value="5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div class="c-ico ci-rebolo">📝</div><div><div class="c-sub">Síntesis y conclusión del estudio</div><div class="c-title">Diagnóstico Consolidado — Barrio Rebolo</div></div></div>
+      <div class="card-body">
+        <div class="fld"><label class="lbl">Principales hallazgos del diagnóstico de seguridad y convivencia en Rebolo <span class="req">✱</span> <span class="hint">(máx. 900 caracteres)</span></label><textarea id="reb-diag" maxlength="900" placeholder="Resuma los hallazgos más importantes del estudio: tipología delictiva predominante, actores clave, zonas críticas identificadas, nivel de convivencia, brechas institucionales y potencialidades del territorio para la implementación del Modelo Convive 360..."></textarea><div class="cc" id="cc-rd">0/900</div></div>
+        <div class="fld"><label class="lbl">Recomendaciones para la implementación del Modelo Convive 360 en Rebolo</label><textarea maxlength="700" placeholder="¿Qué acciones específicas se recomiendan para el Modelo Convive 360 en este microterritorio, basadas en el diagnóstico?"></textarea></div>
+        <div class="btn-wrap">
+          <button class="btn-draft">💾 Guardar borrador</button>
+          <button class="btn-send">📋 Registrar diagnóstico Rebolo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       TAB 3 — CARACTERIZACIÓN GRAN BAZAR
+  ══════════════════════════════════ -->
+  <div class="tab-content" id="t3">
+    <div class="sec-hdr">
+      <div class="sec-badge sb-teal">Componente 3 · Estudio Tipo Tesis · Sector Gran Bazar</div>
+      <h2>Encuesta de Caracterización — <em>Sector Gran Bazar</em></h2>
+      <p>Instrumento para el análisis de convivencia, VIF/VBG, economías informales y conflictividades sociales en el Sector Gran Bazar. Enfoque diferencial con perspectiva de género y articulación gremial y comunitaria.</p>
+    </div>
+
+    <div class="two-col" style="margin-bottom:24px;">
+      <!-- Identificación + VIF/VBG -->
+      <div class="card">
+        <div class="card-hdr"><div class="c-ico ci-bazar">📋</div><div><div class="c-sub">Identificación y VIF/VBG</div><div class="c-title">Datos generales y violencia de género</div></div></div>
+        <div class="card-body">
+          <div class="fld"><label class="lbl">Código de ficha</label><input type="text" value="E2-CAR-GBAZAR-2026" readonly style="background:rgba(255,255,255,.03);color:var(--ink3);"></div>
+          <div class="fld-row">
+            <div class="fld"><label class="lbl">Fecha <span class="req">✱</span></label><input type="date"></div>
+            <div class="fld"><label class="lbl">Tipo de fuente</label><select><option>Comunitaria / Gremial</option><option>Institucional</option><option>Mixta</option></select></div>
+          </div>
+          <div class="fld"><label class="lbl">Responsable <span class="req">✱</span></label><input type="text" placeholder="Nombre completo y cargo"></div>
+
+          <hr class="sep">
+          <div class="sub-h" style="color:var(--teal-l);">♀️ Análisis VIF y Violencia Basada en Género</div>
+          <div class="fld"><label class="lbl">Tipos de violencia identificados en el área de influencia del Gran Bazar</label>
+            <div class="chips">
+              <label class="chip c-ro"><input type="checkbox"> VIF activa documentada</label>
+              <label class="chip c-ro"><input type="checkbox"> VBG — violencia física</label>
+              <label class="chip c-vi"><input type="checkbox"> VBG — violencia psicológica</label>
+              <label class="chip c-ro"><input type="checkbox"> VBG — violencia sexual</label>
+              <label class="chip c-am"><input type="checkbox"> VBG — violencia económica</label>
+              <label class="chip c-g"><input type="checkbox"> Acoso en espacio público</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Nivel de incidencia de VIF/VBG en el sector</label>
+            <div class="nivel"><label class="niv alto"><input type="radio" name="niv-vbg"> 🔴 ALTA</label><label class="niv medio"><input type="radio" name="niv-vbg"> 🟡 MEDIA</label><label class="niv bajo"><input type="radio" name="niv-vbg"> 🟢 BAJA</label></div>
+          </div>
+          <div class="fld"><label class="lbl">Principales barreras para la denuncia de VIF/VBG en el sector</label>
+            <div class="chips">
+              <label class="chip c-ro"><input type="checkbox"> Miedo a represalias</label>
+              <label class="chip c-am"><input type="checkbox"> Desconocimiento de rutas</label>
+              <label class="chip c-vi"><input type="checkbox"> Vergüenza / estigma</label>
+              <label class="chip c-ro"><input type="checkbox"> Dependencia económica del agresor</label>
+              <label class="chip c-am"><input type="checkbox"> Desconfianza institucional</label>
+              <label class="chip c-g"><input type="checkbox"> Sin Comisaría cercana</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Descripción de la situación de VIF/VBG en el sector <span class="hint">(máx. 600 caracteres)</span></label><textarea maxlength="600" placeholder="Describa la situación específica de violencia de género en el Gran Bazar: lugares donde ocurre, horarios, perfiles de víctimas y agresores, redes de apoyo existentes..."></textarea></div>
+        </div>
+      </div>
+
+      <!-- Economías informales + Conflictividades -->
+      <div class="card">
+        <div class="card-hdr"><div class="c-ico ci-bazar">🏪</div><div><div class="c-sub">Economías informales y conflictividades</div><div class="c-title">Dinámica comercial y conflictos sociales</div></div></div>
+        <div class="card-body">
+          <div class="sub-h" style="color:var(--teal-l);">🏪 Economías Informales</div>
+          <div class="fld"><label class="lbl">Tipos de economía informal presentes</label>
+            <div class="chips">
+              <label class="chip c-g"><input type="checkbox"> Vendedores ambulantes (se mueven)</label>
+              <label class="chip c-g"><input type="checkbox"> Vendedores estacionarios sin permiso</label>
+              <label class="chip c-am"><input type="checkbox"> Garajes / talleres en espacio público</label>
+              <label class="chip c-am"><input type="checkbox"> Parqueaderos informales en vías</label>
+              <label class="chip c-g"><input type="checkbox"> Comercio sin registro en zona residencial</label>
+              <label class="chip c-vi"><input type="checkbox"> Prestamistas informales ("gota a gota")</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">La economía informal genera conflictos de convivencia</label>
+            <div class="opts h">
+              <label class="opt"><input type="radio" name="conf-inf"> Sí — frecuentes</label>
+              <label class="opt"><input type="radio" name="conf-inf"> Ocasionalmente</label>
+              <label class="opt"><input type="radio" name="conf-inf"> No — coexistencia pacífica</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Descripción de la economía informal y sus impactos <span class="hint">(máx. 500 caracteres)</span></label><textarea maxlength="500" placeholder="Describa: tipo de actividad, ubicación, conflictos que genera, impacto en el espacio peatonal, relación con el comercio formal..."></textarea></div>
+
+          <hr class="sep">
+          <div class="sub-h" style="color:var(--teal-l);">⚡ Conflictividades Sociales</div>
+          <div class="fld"><label class="lbl">Principales conflictividades identificadas en el Gran Bazar</label>
+            <div class="chips">
+              <label class="chip c-am"><input type="checkbox"> Disputas por espacio público entre formales e informales</label>
+              <label class="chip c-am"><input type="checkbox"> Conflictos entre comerciantes y residentes</label>
+              <label class="chip c-ro"><input type="checkbox"> Atracos / inseguridad en el sector comercial</label>
+              <label class="chip c-vi"><input type="checkbox"> Conflictos laborales / explotación</label>
+              <label class="chip c-am"><input type="checkbox"> Consumo de SPA en el entorno comercial</label>
+              <label class="chip c-g"><input type="checkbox"> Acoso a mujeres trabajadoras del sector</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Actores gremiales presentes</label>
+            <div class="chips">
+              <label class="chip c-g"><input type="checkbox"> Asociación de comerciantes formales</label>
+              <label class="chip c-g"><input type="checkbox"> Agremiación de vendedores informales</label>
+              <label class="chip c-ve"><input type="checkbox"> Organización de mujeres del sector</label>
+              <label class="chip c-g"><input type="checkbox"> JAC del área de influencia</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Descripción general de conflictividades sociales <span class="hint">(máx. 600 caracteres)</span></label><textarea maxlength="600" placeholder="Describa los conflictos más relevantes: actores involucrados, causas, dinámica y mecanismos informales de resolución que ya existen en el sector..."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cartografía social género + Encuesta percepción -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-hdr"><div class="c-ico ci-bazar">🗺️</div><div><div class="c-sub">Dimensión 3</div><div class="c-title">Cartografía Social con Enfoque de Género</div></div></div>
+        <div class="card-body">
+          <div class="ib te"><span class="ii">♀️</span><p>La cartografía del Gran Bazar incluye un módulo específico de <strong>mapa de seguridad con perspectiva de género</strong>: las participantes identifican espacios seguros e inseguros, horarios de riesgo y situaciones que generan temor.</p></div>
+          <div class="fld"><label class="lbl">Zonas inseguras identificadas por mujeres del sector <span class="req">✱</span></label><textarea maxlength="600" placeholder="¿Dónde se sienten inseguras las mujeres del sector? ¿Qué horarios evitan? ¿Qué situaciones generan más temor?"></textarea></div>
+          <div class="fld"><label class="lbl">Zonas seguras y recursos comunitarios identificados</label><textarea maxlength="400" placeholder="¿Dónde se sienten seguras? ¿Qué redes de apoyo existen para las mujeres?"></textarea></div>
+          <div class="fld"><label class="lbl">¿Se elaboró mapa participativo durante el taller?</label>
+            <div class="opts h">
+              <label class="opt"><input type="radio" name="mapa-gb"> Sí — papel / tablero</label>
+              <label class="opt"><input type="radio" name="mapa-gb"> Sí — digital</label>
+              <label class="opt"><input type="radio" name="mapa-gb"> Ambos</label>
+              <label class="opt"><input type="radio" name="mapa-gb"> No — descripción verbal</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Propuesta de la comunidad para mejorar la seguridad de las mujeres</label><textarea maxlength="500" placeholder="¿Qué propone la comunidad, especialmente las mujeres, para mejorar su seguridad en el sector?"></textarea></div>
+          <div class="btn-wrap">
+            <button class="btn-draft">💾 Borrador</button>
+            <button class="btn-send" style="background:linear-gradient(135deg,var(--gbazar),var(--teal2));">📋 Registrar Gran Bazar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><div class="c-ico ci-bazar">📊</div><div><div class="c-sub">Encuesta de Percepción</div><div class="c-title">Convivencia y Seguridad — Gran Bazar</div></div></div>
+        <div class="card-body">
+          <div class="fld"><label class="lbl">Respondente</label>
+            <div class="opts h" style="margin-bottom:12px;">
+              <label class="opt"><input type="radio" name="tipo-resp"> Comerciante formal</label>
+              <label class="opt"><input type="radio" name="tipo-resp"> Vendedor informal</label>
+              <label class="opt"><input type="radio" name="tipo-resp"> Trabajador del sector</label>
+              <label class="opt"><input type="radio" name="tipo-resp"> Residente del entorno</label>
+            </div>
+          </div>
+          <p style="font-size:.8em;color:var(--ink3);margin-bottom:10px;">Califique del 1 (muy malo/nunca) al 5 (muy bueno/siempre)</p>
+          <div class="likert-legend"><div></div><div class="ll">1</div><div class="ll">2</div><div class="ll">3</div><div class="ll">4</div><div class="ll">5</div></div>
+          <div class="scale-row">
+            <div class="scale-q">¿Qué tan seguro/a se siente en el Gran Bazar en general?</div>
+            <div class="scale-radio"><input type="radio" name="gb1" value="1"></div>
+            <div class="scale-radio"><input type="radio" name="gb1" value="2"></div>
+            <div class="scale-radio"><input type="radio" name="gb1" value="3"></div>
+            <div class="scale-radio"><input type="radio" name="gb1" value="4"></div>
+            <div class="scale-radio"><input type="radio" name="gb1" value="5"></div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-q">¿Cómo evalúa la convivencia entre vendedores formales e informales?</div>
+            <div class="scale-radio"><input type="radio" name="gb2" value="1"></div>
+            <div class="scale-radio"><input type="radio" name="gb2" value="2"></div>
+            <div class="scale-radio"><input type="radio" name="gb2" value="3"></div>
+            <div class="scale-radio"><input type="radio" name="gb2" value="4"></div>
+            <div class="scale-radio"><input type="radio" name="gb2" value="5"></div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-q">¿Las mujeres del sector se sienten seguras en el espacio público?</div>
+            <div class="scale-radio"><input type="radio" name="gb3" value="1"></div>
+            <div class="scale-radio"><input type="radio" name="gb3" value="2"></div>
+            <div class="scale-radio"><input type="radio" name="gb3" value="3"></div>
+            <div class="scale-radio"><input type="radio" name="gb3" value="4"></div>
+            <div class="scale-radio"><input type="radio" name="gb3" value="5"></div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-q">¿Con qué frecuencia se presentan conflictos entre actores del sector?</div>
+            <div class="scale-radio"><input type="radio" name="gb4" value="1"></div>
+            <div class="scale-radio"><input type="radio" name="gb4" value="2"></div>
+            <div class="scale-radio"><input type="radio" name="gb4" value="3"></div>
+            <div class="scale-radio"><input type="radio" name="gb4" value="4"></div>
+            <div class="scale-radio"><input type="radio" name="gb4" value="5"></div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-q">¿Cómo califica la respuesta institucional ante los problemas del sector?</div>
+            <div class="scale-radio"><input type="radio" name="gb5" value="1"></div>
+            <div class="scale-radio"><input type="radio" name="gb5" value="2"></div>
+            <div class="scale-radio"><input type="radio" name="gb5" value="3"></div>
+            <div class="scale-radio"><input type="radio" name="gb5" value="4"></div>
+            <div class="scale-radio"><input type="radio" name="gb5" value="5"></div>
+          </div>
+          <div class="fld" style="margin-top:16px;"><label class="lbl">Propuesta o comentario libre</label><textarea maxlength="400" placeholder="¿Qué cambiaría del sector para mejorar la convivencia y la seguridad?"></textarea></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       TAB 4 — GUÍAS Y MÓDULOS
+  ══════════════════════════════════ -->
+  <div class="tab-content" id="t4">
+    <div class="sec-hdr">
+      <div class="sec-badge sb-gold">Componente 4 · Ficha de Implementación</div>
+      <h2>Ficha de Compilación e Implementación de <em>Guías y Módulos Convive 360°</em></h2>
+      <p>Registro oficial de la adaptación e implementación de cada módulo del Modelo Convive 360 en los microterritorios, con enfoque diferencial y territorial. Una ficha por módulo implementado en cada microterritorio.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-hdr"><div class="c-ico ci-gold">📚</div><div><div class="c-sub">Ficha de Implementación de Módulo</div><div class="c-title">Guías y Módulos Convive 360° — Por Microterritorio</div></div></div>
+      <div class="card-body">
+        <div class="ib go"><span class="ii">📌</span><p><strong>Instrucción:</strong> Diligencie una ficha por cada módulo del Modelo Convive 360 implementado en cada microterritorio. Esto genera el registro de la compilación metodológica y permite medir la cobertura de implementación.</p></div>
+
+        <div class="fld-row">
+          <div class="fld"><label class="lbl">Microterritorio de implementación <span class="req">✱</span></label>
+            <div class="opts h">
+              <label class="opt"><input type="radio" name="micro-mod"> 🏘️ Barrio Rebolo</label>
+              <label class="opt"><input type="radio" name="micro-mod"> 🏪 Sector Gran Bazar</label>
+              <label class="opt"><input type="radio" name="micro-mod"> Ambos microterritorios</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Fecha de implementación <span class="req">✱</span></label><input type="date"></div>
+        </div>
+
+        <div class="fld"><label class="lbl">Módulo / Guía implementado <span class="req">✱</span></label>
+          <select>
+            <option value="">— Seleccione el módulo —</option>
+            <option>Módulo I — Lectura Territorial y Diagnóstico Participativo (Etapa I)</option>
+            <option>Módulo II — Manejo Estratégico de la Información (Etapa II)</option>
+            <option>Módulo III — Programación y Agendamiento Territorial (Etapa III)</option>
+            <option>Módulo IV — Intervención y Articulación Interinstitucional (Etapa IV)</option>
+            <option>Módulo V — Seguimiento y Medición de Resultados (Etapa V)</option>
+            <option>Módulo VI — Educación para la Convivencia (Etapa VI)</option>
+            <option>Módulo VII — Capacidades Institucionales (Etapa VII)</option>
+            <option>Guía Transversal — Enfoque Diferencial y de Género</option>
+            <option>Guía Transversal — Ciclo PHVA para Microterritorios</option>
+          </select>
+        </div>
+
+        <div class="fld-row">
+          <div class="fld"><label class="lbl">Tipo de implementación</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="tipo-impl"> Taller comunitario</label>
+              <label class="opt"><input type="radio" name="tipo-impl"> Sesión técnica con equipo OSCC</label>
+              <label class="opt"><input type="radio" name="tipo-impl"> Recorrido de campo</label>
+              <label class="opt"><input type="radio" name="tipo-impl"> Mesa interinstitucional</label>
+              <label class="opt"><input type="radio" name="tipo-impl"> Sesión virtual</label>
+            </div>
+          </div>
+          <div class="fld">
+            <label class="lbl">Estado de implementación <span class="req">✱</span></label>
+            <div class="semaforo">
+              <div class="sem-item sem-a"><div class="sem-ico">🔴</div><div class="sem-name">Pendiente</div><div class="sem-desc">Módulo no iniciado</div></div>
+              <div class="sem-item sem-m"><div class="sem-ico">🟡</div><div class="sem-name">En proceso</div><div class="sem-desc">Parcialmente implementado</div></div>
+              <div class="sem-item sem-b"><div class="sem-ico">🟢</div><div class="sem-name">Completo</div><div class="sem-desc">Implementado y verificado</div></div>
+            </div>
+            <select style="margin-top:10px;"><option value="">— Seleccione estado —</option><option>🔴 Pendiente</option><option>🟡 En proceso</option><option>🟢 Completo</option></select>
+          </div>
+        </div>
+
+        <div class="fld"><label class="lbl">Adaptaciones realizadas al módulo para el microterritorio <span class="hint">(máx. 600 caracteres)</span></label><textarea maxlength="600" placeholder="Describa cómo se adaptó el módulo a las condiciones específicas del microterritorio: lenguaje, ejemplos locales, actores involucrados, herramientas ajustadas al contexto..."></textarea></div>
+        <div class="fld"><label class="lbl">N° de personas capacitadas / beneficiadas</label><input type="number" min="0" max="9999" placeholder="Total de personas que participaron en esta implementación del módulo"></div>
+        <div class="fld"><label class="lbl">Resultado concreto del módulo implementado <span class="hint">(máx. 500 caracteres)</span></label><textarea maxlength="500" placeholder="¿Qué se logró con la implementación de este módulo? ¿Qué documento, protocolo, herramienta o acción concreta quedó como producto?"></textarea></div>
+
+        <div class="btn-wrap">
+          <button class="btn-draft">💾 Borrador</button>
+          <button class="btn-send">📚 Registrar implementación de módulo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla resumen de cobertura -->
+    <div class="card">
+      <div class="card-hdr"><div class="c-ico ci-gold">📊</div><div><div class="c-sub">Tablero de cobertura de módulos</div><div class="c-title">Estado de Implementación del Compendio Convive 360°</div></div></div>
+      <div class="card-body">
+        <div class="ib go"><span class="ii">📊</span><p>Este tablero muestra el estado de implementación de los 9 módulos/guías del Modelo Convive 360 en cada microterritorio. Se actualiza con cada ficha registrada.</p></div>
+        <table class="ind-table">
+          <thead><tr><th>Módulo / Guía</th><th>Rebolo</th><th>Gran Bazar</th><th>Responsable VG</th></tr></thead>
+          <tbody>
+            <tr><td>M-I</td><td><div>Lectura Territorial</div><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td class="col" style="color:var(--ink3);">MG (R) Rubiano</td></tr>
+            <tr><td>M-II</td><td><div>Manejo de Información</div><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td class="col" style="color:var(--ink3);">C. Martínez</td></tr>
+            <tr><td>M-III</td><td><div>Programación Territorial</div><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td class="col" style="color:var(--ink3);">CR (R) Martín</td></tr>
+            <tr><td>M-IV</td><td><div>Intervención y Articulación</div><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td class="col" style="color:var(--ink3);">MG (R) Rubiano</td></tr>
+            <tr><td>M-V</td><td><div>Seguimiento y Resultados</div><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td class="col" style="color:var(--ink3);">C. Martínez</td></tr>
+            <tr><td>M-VI</td><td><div>Educación Convivencia</div><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td class="col" style="color:var(--ink3);">CR (R) Martín</td></tr>
+            <tr><td>M-VII</td><td><div>Capacidades Institucionales</div><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td class="col" style="color:var(--ink3);">MG (R) Rubiano</td></tr>
+            <tr><td>GT-1</td><td><div>Guía Enfoque Diferencial / Género</div><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td class="col" style="color:var(--ink3);">CR (R) Martín</td></tr>
+            <tr><td>GT-2</td><td><div>Guía Ciclo PHVA Microterritorios</div><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td><span class="ind-badge" style="background:var(--roj-bg);color:#fca5a5;border:1px solid var(--roj-br);">🔴 Pendiente</span></td><td class="col" style="color:var(--ink3);">C. Martínez</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:.77em;color:var(--ink3);margin-top:10px;">* El estado se actualiza automáticamente al registrar fichas de implementación. Cobertura meta: 100% de módulos completados en ambos microterritorios al cierre del tercer informe (octubre 2026).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       TAB 5 — COORDINACIÓN INTERSECTORIAL
+  ══════════════════════════════════ -->
+  <div class="tab-content" id="t5">
+    <div class="sec-hdr">
+      <div class="sec-badge sb-violet">Componente 5 · Acta de Coordinación Intersectorial</div>
+      <h2>Acta de Implementación de Esquemas de <em>Coordinación Intersectorial</em></h2>
+      <p>Instrumento para registrar, documentar y hacer seguimiento a los esquemas de coordinación intersectorial implementados en Rebolo y Gran Bazar, articulados con los programas institucionales de la OSCC.</p>
+    </div>
+
+    <div class="two-col" style="margin-bottom:24px;">
+      <div class="card">
+        <div class="card-hdr"><div class="c-ico ci-violet">🤝</div><div><div class="c-sub">Acta de coordinación</div><div class="c-title">Mesa Intersectorial — Datos de la Reunión</div></div></div>
+        <div class="card-body">
+          <div class="fld-row">
+            <div class="fld"><label class="lbl">Código del acta</label><input type="text" placeholder="E2-COORD-[MICRO]-[N°]-2026" style="background:rgba(255,255,255,.03);color:var(--ink3);"></div>
+            <div class="fld"><label class="lbl">Fecha <span class="req">✱</span></label><input type="date"></div>
+          </div>
+          <div class="fld"><label class="lbl">Microterritorio <span class="req">✱</span></label>
+            <div class="opts h">
+              <label class="opt"><input type="radio" name="micro-coord"> 🏘️ Rebolo</label>
+              <label class="opt"><input type="radio" name="micro-coord"> 🏪 Gran Bazar</label>
+              <label class="opt"><input type="radio" name="micro-coord"> Ambos</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">Tipo de mesa <span class="req">✱</span></label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="tipo-mesa"> Mesa mensual de coordinación interinstitucional</label>
+              <label class="opt"><input type="radio" name="tipo-mesa"> Mesa quincenal operativa de campo</label>
+              <label class="opt"><input type="radio" name="tipo-mesa"> Mesa bimestral de evaluación de impacto</label>
+              <label class="opt"><input type="radio" name="tipo-mesa"> Mesa especial de respuesta a situaciones críticas</label>
+              <label class="opt"><input type="radio" name="tipo-mesa"> Espacio de rendición de cuentas comunitaria</label>
+            </div>
+          </div>
+          <div class="fld-row">
+            <div class="fld"><label class="lbl">Hora de inicio</label><input type="time"></div>
+            <div class="fld"><label class="lbl">Hora de fin</label><input type="time"></div>
+          </div>
+          <div class="fld"><label class="lbl">Lugar de la reunión</label><input type="text" placeholder="Ej: Salón comunal JAC Rebolo / Instalaciones OSCC / Virtual..."></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><div class="c-ico ci-violet">🏛️</div><div><div class="c-sub">Participantes</div><div class="c-title">Entidades y personas presentes</div></div></div>
+        <div class="card-body">
+          <div class="fld"><label class="lbl">Entidades participantes <span class="hint">(seleccione todas las presentes)</span></label>
+            <div class="chips">
+              <label class="chip c-r"><input type="checkbox"> OSCC (lidera)</label>
+              <label class="chip c-r"><input type="checkbox"> Policía Nacional</label>
+              <label class="chip c-r"><input type="checkbox"> Alcaldía Local</label>
+              <label class="chip c-go"><input type="checkbox"> ICBF</label>
+              <label class="chip c-go"><input type="checkbox"> Comisaría de Familia</label>
+              <label class="chip c-vi"><input type="checkbox"> Secretaría de la Mujer</label>
+              <label class="chip c-r"><input type="checkbox"> Secretaría de Salud</label>
+              <label class="chip c-r"><input type="checkbox"> MEBAR</label>
+              <label class="chip c-ve"><input type="checkbox"> JAC y líderes comunitarios</label>
+              <label class="chip c-g"><input type="checkbox"> Organizaciones de mujeres</label>
+              <label class="chip c-go"><input type="checkbox"> Gremios del sector (Gran Bazar)</label>
+              <label class="chip c-r"><input type="checkbox"> VIRTUS GLOBAL — Consultoría</label>
+            </div>
+          </div>
+          <div class="fld"><label class="lbl">N° total de asistentes</label><input type="number" min="1" max="500" placeholder="Número total"></div>
+          <div class="fld"><label class="lbl">Moderador/a de la mesa <span class="req">✱</span></label><input type="text" placeholder="Nombre, cargo y entidad del moderador principal"></div>
+          <div class="fld"><label class="lbl">Tomó el acta</label><input type="text" placeholder="Nombre y entidad de quien registró el acta"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-hdr"><div class="c-ico ci-violet">📝</div><div><div class="c-sub">Contenido de la mesa</div><div class="c-title">Agenda, acuerdos y compromisos</div></div></div>
+      <div class="card-body">
+        <div class="sub-h">📋 Agenda y Temas Tratados</div>
+        <div class="fld"><label class="lbl">Temas tratados en la mesa <span class="req">✱</span> <span class="hint">(máx. 700 caracteres)</span></label><textarea maxlength="700" placeholder="Describa los temas abordados en la reunión: avances del Modelo Convive 360, situaciones de seguridad reportadas, casos activos, brechas institucionales identificadas, propuestas de acción..."></textarea></div>
+
+        <div class="sub-h">✅ Compromisos Adquiridos</div>
+        <div class="ib go"><span class="ii">⚠️</span><p>Registre cada compromiso con <strong>entidad responsable, acción concreta y fecha límite</strong>. Un compromiso sin fecha no es un compromiso accionable.</p></div>
+
+        <!-- Compromisos x3 -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:rgba(255,255,255,.03);border:1px solid var(--brd2);border-radius:var(--r2);padding:18px;">
+            <div style="font-family:'Syne',sans-serif;font-size:.75em;font-weight:700;color:var(--gold-l);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">Compromiso 1</div>
+            <div class="fld-row">
+              <div class="fld"><label class="lbl">Entidad responsable</label><input type="text" placeholder="Nombre de la entidad"></div>
+              <div class="fld"><label class="lbl">Fecha límite</label><input type="date"></div>
+            </div>
+            <div class="fld"><label class="lbl">Acción concreta comprometida</label><input type="text" placeholder="Describa qué va a hacer, dónde y cómo se verificará..."></div>
+          </div>
+          <div style="background:rgba(255,255,255,.03);border:1px solid var(--brd2);border-radius:var(--r2);padding:18px;">
+            <div style="font-family:'Syne',sans-serif;font-size:.75em;font-weight:700;color:var(--gold-l);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">Compromiso 2</div>
+            <div class="fld-row">
+              <div class="fld"><label class="lbl">Entidad responsable</label><input type="text" placeholder="Nombre de la entidad"></div>
+              <div class="fld"><label class="lbl">Fecha límite</label><input type="date"></div>
+            </div>
+            <div class="fld"><label class="lbl">Acción concreta comprometida</label><input type="text" placeholder="Describa qué va a hacer, dónde y cómo se verificará..."></div>
+          </div>
+          <div style="background:rgba(255,255,255,.03);border:1px solid var(--brd2);border-radius:var(--r2);padding:18px;">
+            <div style="font-family:'Syne',sans-serif;font-size:.75em;font-weight:700;color:var(--gold-l);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">Compromiso 3</div>
+            <div class="fld-row">
+              <div class="fld"><label class="lbl">Entidad responsable</label><input type="text" placeholder="Nombre de la entidad"></div>
+              <div class="fld"><label class="lbl">Fecha límite</label><input type="date"></div>
+            </div>
+            <div class="fld"><label class="lbl">Acción concreta comprometida</label><input type="text" placeholder="Describa qué va a hacer, dónde y cómo se verificará..."></div>
+          </div>
+        </div>
+
+        <div class="sub-h">📊 Seguimiento a Compromisos Anteriores</div>
+        <div class="fld"><label class="lbl">Compromisos de la mesa anterior — ¿cuántos se cumplieron?</label>
+          <div class="opts h">
+            <label class="opt"><input type="radio" name="cum-ant"> Todos cumplidos (100%)</label>
+            <label class="opt"><input type="radio" name="cum-ant"> La mayoría (70–99%)</label>
+            <label class="opt"><input type="radio" name="cum-ant"> La mitad (50–69%)</label>
+            <label class="opt"><input type="radio" name="cum-ant"> Menos de la mitad</label>
+            <label class="opt"><input type="radio" name="cum-ant"> Primera reunión — sin compromisos previos</label>
+          </div>
+        </div>
+        <div class="fld"><label class="lbl">Compromisos pendientes de mesas anteriores que persisten</label><textarea maxlength="400" placeholder="Describa qué compromisos no se han cumplido, qué entidad está en mora y por qué razón se reportó el incumplimiento..."></textarea></div>
+
+        <div class="btn-wrap">
+          <button class="btn-draft">💾 Borrador</button>
+          <button class="btn-send" style="background:linear-gradient(135deg,var(--violet),#6d28d9);">📝 Registrar acta de coordinación</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       TAB 6 — TABLERO DE INDICADORES
+  ══════════════════════════════════ -->
+  <div class="tab-content" id="t6">
+    <div class="sec-hdr">
+      <div class="sec-badge sb-verde">Componente 6 · Tablero de Control e Indicadores</div>
+      <h2>Diseño de Indicadores y <em>Tablero de Seguimiento</em> — Convive 360°</h2>
+      <p>Ficha de registro mensual del tablero de control del Modelo Convive 360 en Rebolo y Gran Bazar. Tres dimensiones de variables: convivencia, delitos y percepción ciudadana. Esta ficha alimenta el tablero Power BI del OSCC.</p>
+    </div>
+
+    <!-- FICHA MENSUAL REBOLO -->
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-hdr"><div class="c-ico ci-rebolo">📊</div><div><div class="c-sub">Registro mensual de indicadores · Barrio Rebolo</div><div class="c-title">Tablero de Control — Convive 360° en Rebolo</div></div></div>
+      <div class="card-body">
+        <div class="fld-row">
+          <div class="fld"><label class="lbl">Período de reporte <span class="req">✱</span></label>
+            <select><option value="">— Mes / Año —</option>
+              <option>Enero 2026</option><option>Febrero 2026</option><option>Marzo 2026</option>
+              <option>Abril 2026</option><option>Mayo 2026</option><option>Junio 2026</option>
+              <option>Julio 2026</option><option>Agosto 2026</option><option>Septiembre 2026</option>
+              <option>Octubre 2026</option><option>Noviembre 2026</option>
+            </select>
+          </div>
+          <div class="fld"><label class="lbl">Fuente principal de datos</label><input type="text" placeholder="SIEDCO + Google Forms + OSCC"></div>
+        </div>
+
+        <div class="sub-h" style="color:var(--sky-l);">🔴 Dimensión 1 — Seguridad y Delitos</div>
+        <table class="ind-table">
+          <thead><tr><th>Cód.</th><th>Indicador</th><th>Valor mes anterior</th><th>Valor mes actual</th><th>Variación</th><th>Semáforo</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>S01</td>
+              <td>N° de incidentes de seguridad registrados en el microterritorio</td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="text" placeholder="±%" style="width:60px;padding:4px 8px;font-size:.82em;" readonly></td>
+              <td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td>
+            </tr>
+            <tr>
+              <td>S02</td>
+              <td>N° de puntos de microtráfico identificados con seguimiento activo</td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="text" placeholder="±%" style="width:60px;padding:4px 8px;font-size:.82em;" readonly></td>
+              <td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td>
+            </tr>
+            <tr>
+              <td>S03</td>
+              <td>Variación porcentual de homicidios (vs. mismo mes año anterior)</td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="text" placeholder="±%" style="width:60px;padding:4px 8px;font-size:.82em;" readonly></td>
+              <td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sub-h" style="color:var(--teal-l);">🟢 Dimensión 2 — Convivencia</div>
+        <table class="ind-table">
+          <thead><tr><th>Cód.</th><th>Indicador</th><th>Mes anterior</th><th>Mes actual</th><th>Variación</th><th>Semáforo</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>C01</td>
+              <td>N° actividades Convive 360 realizadas vs. programadas</td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="text" placeholder="%" style="width:60px;padding:4px 8px;font-size:.82em;" readonly></td>
+              <td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td>
+            </tr>
+            <tr>
+              <td>C02</td>
+              <td>N° conflictos de convivencia registrados y mediados</td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="text" placeholder="±%" style="width:60px;padding:4px 8px;font-size:.82em;" readonly></td>
+              <td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td>
+            </tr>
+            <tr>
+              <td>C03</td>
+              <td>N° mesas de coordinación realizadas en el mes</td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="text" placeholder="N/A" style="width:60px;padding:4px 8px;font-size:.82em;" readonly></td>
+              <td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td>
+            </tr>
+            <tr>
+              <td>C04</td>
+              <td>% compromisos de mesas de coordinación cumplidos en el plazo</td>
+              <td><input type="number" min="0" max="100" placeholder="%" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="number" min="0" max="100" placeholder="%" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="text" placeholder="±pts" style="width:60px;padding:4px 8px;font-size:.82em;" readonly></td>
+              <td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sub-h" style="color:var(--gold-l);">🟡 Dimensión 3 — Percepción Ciudadana</div>
+        <table class="ind-table">
+          <thead><tr><th>Cód.</th><th>Indicador</th><th>Línea base</th><th>Valor actual</th><th>Meta 2026</th><th>Semáforo</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>P01</td>
+              <td>Índice percepción de seguridad (0–10) — encuesta ciudadana</td>
+              <td><input type="number" min="0" max="10" step=".1" placeholder="—" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="number" min="0" max="10" step=".1" placeholder="—" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td style="color:var(--ink3);font-size:.82em;">+ 0.5 sem.</td>
+              <td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td>
+            </tr>
+            <tr>
+              <td>P02</td>
+              <td>% ciudadanos que conocen y han usado rutas de denuncia</td>
+              <td><input type="number" min="0" max="100" placeholder="%" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="number" min="0" max="100" placeholder="%" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td style="color:var(--ink3);font-size:.82em;">≥ 40%</td>
+              <td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td>
+            </tr>
+            <tr>
+              <td>P03</td>
+              <td>Satisfacción con actividades Convive 360 (0–5)</td>
+              <td><input type="number" min="0" max="5" step=".1" placeholder="—" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td><input type="number" min="0" max="5" step=".1" placeholder="—" style="width:70px;padding:4px 8px;font-size:.82em;"></td>
+              <td style="color:var(--ink3);font-size:.82em;">≥ 4.0/5</td>
+              <td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="fld" style="margin-top:18px;"><label class="lbl">Análisis general del período y acciones de ajuste recomendadas <span class="hint">(máx. 700 caracteres)</span></label><textarea maxlength="700" placeholder="Sintetice: ¿qué funcionó bien? ¿qué indicadores están en rojo y por qué? ¿qué acciones se recomiendan para el siguiente mes?"></textarea></div>
+
+        <div class="btn-wrap">
+          <button class="btn-draft">💾 Borrador</button>
+          <button class="btn-send">📊 Registrar tablero mensual Rebolo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLERO GRAN BAZAR (igual pero con énfasis VIF/VBG) -->
+    <div class="card">
+      <div class="card-hdr"><div class="c-ico ci-bazar">📊</div><div><div class="c-sub">Registro mensual de indicadores · Sector Gran Bazar</div><div class="c-title">Tablero de Control — Convive 360° en Gran Bazar</div></div></div>
+      <div class="card-body">
+        <div class="ib te"><span class="ii">♀️</span><p>El tablero del Gran Bazar tiene mayor peso en <strong>indicadores de convivencia, VIF/VBG y percepción</strong> (60%) vs. seguridad/delitos (10%). Registre los valores mensuales de las tres dimensiones.</p></div>
+        <div class="fld-row">
+          <div class="fld"><label class="lbl">Período de reporte</label><select><option value="">— Mes —</option><option>Julio 2026</option><option>Agosto 2026</option><option>Septiembre 2026</option><option>Octubre 2026</option></select></div>
+          <div class="fld"><label class="lbl">Fuente principal</label><input type="text" placeholder="Comisaría + Google Forms + OSCC"></div>
+        </div>
+
+        <div class="sub-h" style="color:var(--teal-l);">🟢 Dimensión 1 — Convivencia y VIF/VBG (Prioritaria)</div>
+        <table class="ind-table">
+          <thead><tr><th>Cód.</th><th>Indicador</th><th>Mes anterior</th><th>Mes actual</th><th>Meta</th><th>Semáforo</th></tr></thead>
+          <tbody>
+            <tr><td>GB-C01</td><td>N° casos VIF atendidos en Comisaría (área de influencia)</td><td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td style="color:var(--ink3);font-size:.82em;">Tendencia ↓</td><td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td></tr>
+            <tr><td>GB-C02</td><td>% casos VBG con ruta de atención activada en &lt; 48 h</td><td><input type="number" min="0" max="100" placeholder="%" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td><input type="number" min="0" max="100" placeholder="%" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td style="color:var(--ink3);font-size:.82em;">≥ 85%</td><td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td></tr>
+            <tr><td>GB-C03</td><td>N° conflictos entre actores formales e informales mediados</td><td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td style="color:var(--ink3);font-size:.82em;">Tendencia ↓</td><td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td></tr>
+            <tr><td>GB-C04</td><td>N° actividades Convive 360 realizadas vs. programadas</td><td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td><input type="number" min="0" placeholder="0" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td style="color:var(--ink3);font-size:.82em;">≥ 90%</td><td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td></tr>
+          </tbody>
+        </table>
+
+        <div class="sub-h" style="color:var(--gold-l);">🟡 Dimensión 2 — Percepción Ciudadana Gran Bazar</div>
+        <table class="ind-table">
+          <thead><tr><th>Cód.</th><th>Indicador</th><th>Línea base</th><th>Valor actual</th><th>Meta</th><th>Semáforo</th></tr></thead>
+          <tbody>
+            <tr><td>GB-P01</td><td>Percepción de convivencia en el sector (0–10)</td><td><input type="number" min="0" max="10" step=".1" placeholder="—" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td><input type="number" min="0" max="10" step=".1" placeholder="—" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td style="color:var(--ink3);font-size:.82em;">+ 0.5 sem.</td><td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td></tr>
+            <tr><td>GB-P02</td><td>Percepción de seguridad de mujeres en el sector (0–10)</td><td><input type="number" min="0" max="10" step=".1" placeholder="—" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td><input type="number" min="0" max="10" step=".1" placeholder="—" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td style="color:var(--ink3);font-size:.82em;">+ 0.5 sem.</td><td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td></tr>
+            <tr><td>GB-P03</td><td>Satisfacción con actividades Convive 360 en Gran Bazar (0–5)</td><td><input type="number" min="0" max="5" step=".1" placeholder="—" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td><input type="number" min="0" max="5" step=".1" placeholder="—" style="width:70px;padding:4px 8px;font-size:.82em;"></td><td style="color:var(--ink3);font-size:.82em;">≥ 4.0/5</td><td><select style="width:90px;padding:4px;font-size:.75em;"><option value="">---</option><option>🟢</option><option>🟡</option><option>🔴</option></select></td></tr>
+          </tbody>
+        </table>
+
+        <div class="fld" style="margin-top:18px;"><label class="lbl">Análisis del período — Gran Bazar</label><textarea maxlength="700" placeholder="Sintetice los resultados del mes en el Gran Bazar: indicadores en semáforo rojo, acciones de ajuste recomendadas y compromisos para el siguiente período..."></textarea></div>
+
+        <div class="btn-wrap">
+          <button class="btn-draft">💾 Borrador</button>
+          <button class="btn-send" style="background:linear-gradient(135deg,var(--gbazar),var(--teal2));">📊 Registrar tablero mensual Gran Bazar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+/* ─── TABS ─────────────────────────────── */
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: document.querySelector('.nav-tabs-wrap').offsetTop - 60, behavior:'smooth'});
+}
+
+/* ─── MICRO SELECTOR ────────────────────── */
+function activarMicro(tipo, el) {
+  document.querySelectorAll('.micro-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ─── GPS ───────────────────────────────── */
+function gps(latId, lngId, stId) {
+  const st = document.getElementById(stId);
+  if (st) st.textContent = '⏳ Obteniendo...';
+  if (!navigator.geolocation) { if(st) {st.className='gps-st err'; st.textContent='⚠ GPS no disponible.';} return; }
+  navigator.geolocation.getCurrentPosition(pos => {
+    document.getElementById(latId).value = pos.coords.latitude.toFixed(6);
+    document.getElementById(lngId).value = pos.coords.longitude.toFixed(6);
+    if(st){st.className='gps-st ok'; st.textContent='✓ Coordenadas capturadas — Precisión: '+Math.round(pos.coords.accuracy)+' m';}
+  }, () => {
+    if(st){st.className='gps-st err'; st.textContent='⚠ No se pudo obtener la ubicación.';}
+  }, {enableHighAccuracy:true,timeout:10000});
+}
+
+/* ─── CHAR COUNTERS ─────────────────────── */
+function setupCC(id, ccId, max) {
+  const ta = document.getElementById(id), ct = document.getElementById(ccId);
+  if (!ta||!ct) return;
+  ta.addEventListener('input', function() {
+    const l = this.value.length;
+    ct.textContent = l+'/'+max;
+    ct.className = 'cc'+(l>max*.9?' w':'')+(l>=max?' o':'');
+  });
+}
+[['reb-limites','cc-rl',600],['reb-just','cc-rj',700],['reb-diag','cc-rd',900]].forEach(([id,cc,mx]) => setupCC(id,cc,mx));
+
+/* ─── CHIPS ─────────────────────────────── */
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', function() {
+    this.classList.toggle('sel');
+    const cb = this.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = !cb.checked;
+  });
+});
+
+/* ─── RADIO OPTS ────────────────────────── */
+document.querySelectorAll('.opt input[type="radio"]').forEach(r => {
+  r.addEventListener('change', function() {
+    document.querySelectorAll('input[name="'+this.name+'"]').forEach(x => x.closest('.opt').classList.remove('sel'));
+    this.closest('.opt').classList.add('sel');
+  });
+});
+
+/* ─── NIVEL ─────────────────────────────── */
+document.querySelectorAll('.niv').forEach(nv => {
+  nv.addEventListener('click', function() {
+    const n = this.querySelector('input').name;
+    document.querySelectorAll('input[name="'+n+'"]').forEach(x => x.closest('.niv').classList.remove('sel'));
+    this.classList.add('sel'); this.querySelector('input').checked = true;
+  });
+});
+
+/* ─── TABLERO DELTA ─────────────────────── */
+document.querySelectorAll('.ind-table input[type="number"]').forEach(inp => {
+  inp.addEventListener('input', function() {
+    const row = this.closest('tr');
+    const nums = row.querySelectorAll('input[type="number"]');
+    if (nums.length >= 2) {
+      const prev = parseFloat(nums[0].value);
+      const curr = parseFloat(nums[1].value);
+      const deltaCell = row.querySelector('input:not([type="number"]), input[readonly]');
+      if (deltaCell && !isNaN(prev) && !isNaN(curr) && prev !== 0) {
+        const pct = ((curr - prev) / prev * 100).toFixed(1);
+        deltaCell.value = (pct > 0 ? '+' : '') + pct + '%';
+      }
+    }
+  });
+});
+
+/* ─── TODAY DATE ────────────────────────── */
+const today = new Date().toISOString().split('T')[0];
+document.querySelectorAll('input[type="date"]').forEach(d => { if(!d.value) d.value = today; });
+</script>
+</body>
+</html>
